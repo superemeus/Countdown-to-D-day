@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Countdown</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 40px;
+    }
+    h1 {
+        font-size: 2.5em;
+    }
+    #countdown {
+        font-size: 3em;
+        margin: 20px 0;
+    }
+    input, textarea, button {
+        padding: 10px;
+        margin: 10px;
+        border-radius: 8px;
+        border: none;
+        font-size: 1em;
+    }
+    textarea {
+        width: 80%;
+        height: 80px;
+        resize: none;
+    }
+    button {
+        cursor: pointer;
+        background-color: #ffcc00;
+        font-weight: bold;
+    }
+    button:hover {
+        background-color: #ffaa00;
+    }
+</style>
+</head>
+<body>
+
+<h1>Countdown Timer</h1>
+
+<div>
+    <input type="datetime-local" id="dateInput">
+    <br>
+    <textarea id="eventText" placeholder="What is this countdown for?"></textarea>
+    <br>
+    <button onclick="startCountdown()">Start Countdown</button>
+</div>
+
+<div id="countdown"></div>
+<div id="eventDescription"></div>
+
+<script>
+let countdownInterval;
+
+function startCountdown() {
+    const dateValue = document.getElementById("dateInput").value;
+    const eventText = document.getElementById("eventText").value;
+
+    if (!dateValue) {
+        alert("Please select a date and time.");
+        return;
+    }
+
+    const targetDate = new Date(dateValue).getTime();
+    document.getElementById("eventDescription").innerText = eventText;
+
+    clearInterval(countdownInterval);
+
+    countdownInterval = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance < 0) {
+            clearInterval(countdownInterval);
+            document.getElementById("countdown").innerHTML = "🎉 Time's Up!";
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((distance / (1000 * 60)) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        document.getElementById("countdown").innerHTML =
+            days + "d " +
+            hours + "h " +
+            minutes + "m " +
+            seconds + "s ";
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
